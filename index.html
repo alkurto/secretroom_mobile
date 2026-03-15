@@ -25,17 +25,18 @@
             display: block;
         }
 
-        /* ЦИФЕРБЛАТ — ИСПРАВЛЕНО ПОД ЦЕНТР И РАЗМЕР */
+        /* ЦИФЕРБЛАТ — Финальные правки: Крупнее и Левее */
         #clock-display {
             position: absolute;
-            /* Центрирование для вертикального фото */
-            bottom: 31.2%; 
-            left: 50%;
-            transform: translateX(-50%) skewX(-1deg) scaleX(0.9); 
+            /* Смещение по вертикали */
+            bottom: 31.3%; 
+            /* Центрирование и небольшой сдвиг влево для компенсации перспективы */
+            left: 49.5%; 
+            transform: translateX(-50%) skewX(-2deg);
             
-            /* Ширина теперь охватывает все табло */
-            width: 55%;    
-            height: 8%;    
+            /* Расширяем область до границ экранчика */
+            width: 60%;    
+            height: 9%;    
             
             display: flex;
             justify-content: center;
@@ -45,21 +46,24 @@
             color: #ff0000;
             font-weight: 900;
             
-            /* Размер шрифта увеличен, чтобы заполнить высоту */
-            font-size: 11vw; 
+            /* УВЕЛИЧЕННЫЙ ШРИФТ для заполнения табло */
+            font-size: 13.5vw; 
             
             text-transform: uppercase;
-            text-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 30px rgba(255, 0, 0, 0.8);
+            /* Мощное свечение */
+            text-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 35px rgba(255, 0, 0, 0.8);
             
-            letter-spacing: -2px;
+            /* Сжимаем символы, чтобы они не вылезали за края */
+            letter-spacing: -3px;
             white-space: nowrap;
             opacity: 0.95;
+            
             animation: pulse 0.1s infinite alternate;
         }
 
         @keyframes pulse {
             from { opacity: 0.85; text-shadow: 0 0 15px rgba(255, 0, 0, 1); }
-            to { opacity: 1; text-shadow: 0 0 25px rgba(255, 0, 0, 1), 0 0 5px white; }
+            to { opacity: 1; text-shadow: 0 0 25px rgba(255, 0, 0, 1), 0 0 8px white; }
         }
 
         #overlay {
@@ -76,18 +80,18 @@
             text-align: center;
         }
 
-        /* УМЕНЬШЕННЫЙ ШРИФТ ДЛЯ ФРАЗ */
         .scary-text {
             color: white;
             text-transform: uppercase;
-            font-size: 2.2rem; /* Было 4rem, уменьшили для мобильных */
-            padding: 30px;
+            font-size: 2rem; 
+            padding: 20px;
             word-wrap: break-word;
-            max-width: 90%;
-            line-height: 1.2;
+            max-width: 85%;
+            line-height: 1.1;
         }
 
-        .font-style-0 { font-family: 'Courier New', monospace; color: #ff0000; letter-spacing: 2px; }
+        /* Стили шрифтов */
+        .font-style-0 { font-family: 'Courier New', monospace; color: #ff0000; }
         .font-style-1 { font-family: 'Times New Roman', serif; font-style: italic; }
         .font-style-2 { font-family: 'Arial Black', sans-serif; letter-spacing: -2px; }
         .font-style-3 { font-family: 'Impact', sans-serif; }
@@ -136,12 +140,8 @@
 
             messageDisplay.innerText = randomPhrase;
             
-            // Если фраза очень длинная (код), делаем шрифт еще меньше
-            if (randomPhrase.length > 50) {
-                messageDisplay.style.fontSize = "1.1rem";
-            } else {
-                messageDisplay.style.fontSize = "2.2rem";
-            }
+            // Масштабирование шрифта для длинного кода
+            messageDisplay.style.fontSize = (randomPhrase.length > 50) ? "1rem" : "2rem";
 
             messageDisplay.className = "scary-text " + randomStyle;
             scene.style.display = "none";
