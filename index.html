@@ -25,32 +25,32 @@
             display: block;
         }
 
-        /* Циферблат — МАКСИМАЛЬНАЯ ПОДГОНКА ПОД ФОТО */
+        /* Циферблат — МАКСИМАЛЬНАЯ ПОДГОНКА (Сдвиг влево и крупный шрифт) */
         #clock-display {
             position: absolute;
-            /* Точные координаты центра табло на картинке */
+            /* Точные координаты центра табло на фото (с учетом сдвига влево) */
             bottom: 30.7%; 
-            right: 21.0%;  
+            right: 21.0%;  /* Значительно уменьшили (с 22.5 до 21.0), чтобы сдвинуть влево */
             
             /* Размеры самого черного экранчика */
             width: 25.5%;    
-            height: 9.8%;    
+            height: 10%;    
             
             display: flex;
             justify-content: center;
             align-items: center;
             
-            /* Используем самый узкий из стандартных шрифтов */
+            /* Шрифт, максимально похожий на сегментные диоды */
             font-family: 'Arial Narrow', sans-serif; 
             color: #ff0000;
             font-weight: 900;
             
-            /* font-size: 6vw позволяет буквам заполнить всю высоту табло */
+            /* УВЕЛИЧЕННЫЙ РАЗМЕР ШРИФТА (с 5.5vw до 6.2vw) */
             font-size: 6.2vw; 
             
             text-transform: uppercase;
             
-            /* Эффект свечения старых диодов */
+            /* Эффект свечения диодов */
             text-shadow: 0 0 10px rgba(255, 0, 0, 1), 0 0 20px rgba(255, 0, 0, 0.7);
             
             /* ТРАНСФОРМАЦИЯ ДЛЯ ПЕРСПЕКТИВЫ:
@@ -92,32 +92,14 @@
             text-align: center;
         }
 
-        /* СТИЛЬ ДЛЯ ДЛИННЫХ ФРАЗ В НЕСКОЛЬКО СТОЛБИКОВ */
         .scary-text {
             color: white;
             text-transform: uppercase;
             font-size: 4rem;
             padding: 20px;
-            
-            /* Основная магия здесь */
-            display: flex;
-            flex-direction: column; /* Элементы идут друг под другом */
-            gap: 10px; /* Отступ между строками */
-            max-width: 90%; /* Ограничиваем ширину */
         }
 
-        /* Индивидуальные стили для колонок/строк */
-        .scary-column {
-            display: block;
-            opacity: 0; /* Изначально скрыты для анимации */
-            animation: fadeInColumn 0.5s forwards;
-        }
-
-        @keyframes fadeInColumn {
-            to { opacity: 1; }
-        }
-
-        /* Пресеты шрифтов */
+        /* Стили шрифтов */
         .font-style-0 { font-family: 'Courier New', monospace; color: #ff0000; letter-spacing: 5px; }
         .font-style-1 { font-family: 'Times New Roman', serif; font-style: italic; }
         .font-style-2 { font-family: 'Arial Black', sans-serif; letter-spacing: -3px; }
@@ -144,13 +126,12 @@
         
         const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         
-        // Массив фраз. Длинные фразы я разбил на логические части через '|'
         const phrases = [
             "RUN",
-            "you shouldn't|be here",
-            "it's not|what you think",
-            "THE ACADEMY|IS DANGEROUS",
-            "nz1Tay2nf13fpTGYTpzVfnQ+QGZIDdlMFZ|/f9eF5mD9dj8PiAYC4UReMqSkQU9qHupRxUCfnlC5|B16pnuGjifg==",
+            "you shouldn't be here",
+            "it's not what you think",
+            "THE ACADEMY IS DANGEROUS",
+            "nz1Tay2nf13fpTGYTpzVfnQ+QGZIDdlMFZ/f9eF5mD9dj8PiAYC4UReMqSkQU9qHupRxUCfnlC5B16pnuGjifg==",
             "I'm sorry"
         ];
 
@@ -165,35 +146,23 @@
             clockDisplay.innerText = res;
         }, 120);
 
-        // 2. ЛОГИКА ОТОБРАЖЕНИЯ ФРАЗ В НЕСКОЛЬКО СТОЛБИКОВ
+        // 2. СТИЛИЗАЦИЯ ДЛИННЫХ КОДОВ (для Base64)
         function showScaryEvent() {
-            // Очищаем предыдущее сообщение
-            messageDisplay.innerHTML = '';
-            
             const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
             const randomStyle = "font-style-" + Math.floor(Math.random() * 5);
-            
-            // Разбиваем фразу по символу '|'
-            const columns = randomPhrase.split('|');
-            
-            // Создаем HTML-элементы для каждой "колонки" (строки)
-            columns.forEach((text, index) => {
-                const span = document.createElement('span');
-                span.className = `scary-column ${randomStyle}`;
-                span.innerText = text;
-                
-                // Добавляем задержку появления для каждой строки
-                span.style.animationDelay = `${index * 0.3}s`;
-                
-                // Корректируем размер шрифта для длинных кодов (5-я фраза)
-                if (columns.length > 2 && randomStyle === 'font-style-0') {
-                    span.style.fontSize = "2.5rem";
-                } else if (text.length > 20) {
-                     span.style.fontSize = "2rem";
-                }
 
-                messageDisplay.appendChild(span);
-            });
+            messageDisplay.innerText = randomPhrase;
+            
+            // Если фраза очень длинная (как 5-я фраза), уменьшаем шрифт еще сильнее
+            if (randomPhrase.length > 50) {
+                messageDisplay.style.fontSize = "1.8rem";
+                messageDisplay.style.wordWrap = "break-word";
+            } else {
+                messageDisplay.style.fontSize = ""; 
+                messageDisplay.style.wordWrap = "";
+            }
+
+            messageDisplay.className = "scary-text " + randomStyle;
 
             scene.style.display = "none";
             overlay.style.display = "flex";
